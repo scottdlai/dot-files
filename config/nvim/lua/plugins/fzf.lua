@@ -90,7 +90,7 @@ local function get_files_options()
     '--header', header,
     '--bind', ctrl_g_bind,
     '--bind', start_bind,
-    '--bind', "focus:transform-preview-label:echo ' {} '"
+    '--bind', "focus:transform-preview-label:echo ' {} '",
   }
 
   return files_options
