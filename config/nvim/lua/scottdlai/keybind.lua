@@ -25,11 +25,6 @@ keymap.set('n', '<F1>', ':Helptags<CR>', { noremap = true, silent = true })
 -- tab is ctrl-i, map shift tab to ctrl-o
 keymap.set('n', '<S-Tab>', '<C-o>', { noremap = true, silent = true })
 
-keymap.set('n', '<Left>', ':vertical resize -1<CR>', { silent = true, noremap = true })
-keymap.set('n', '<Right>', ':vertical resize +1<CR>', { silent = true, noremap = true })
-keymap.set('n', '<Up>', ':resize +1<CR>', { silent = true, noremap = true })
-keymap.set('n', '<Down>', ':resize -1<CR>', { silent = true, noremap = true })
-
 -- Keep cursor at the start of line when joining lines
 keymap.set('n', 'J', 'mzJ`z:delm z<CR>', { silent = true })
 
