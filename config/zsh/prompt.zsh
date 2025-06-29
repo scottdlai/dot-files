@@ -20,19 +20,19 @@ function mnml_git {
         if $(echo "$rs" | grep -v '^##' &> /dev/null); then
             # is dirty
             statcolor="$warning"
-            extra='~'
+            extra='[~]'
         elif $(echo "$rs" | grep '^## .*diverged' &> /dev/null); then
             # has diverged
             statcolor="$warning"
-            extra='^'
+            extra='[^]'
         elif $(echo "$rs" | grep '^## .*behind' &> /dev/null); then
             # is behind
             statcolor="$behind"
-            extra='-'
+            extra='[-]'
         elif $(echo "$rs" | grep '^## .*ahead' &> /dev/null); then
             # is ahead
             statcolor="$ahead"
-            extra='+'
+            extra='[+]'
         fi
 
         echo -n "on ${statcolor}λ ${bname}${extra}%b%f"
