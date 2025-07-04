@@ -88,16 +88,4 @@ keymap.set('n', '<Leader>gb', ':Git blame<CR>', { silent = true, noremap = true 
 keymap.set({ 'n', 'v', }, '<Leader>gs', ':GitGutterStageHunk<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gu', ':GitGutterUndoHunk<CR>', { silent = true, noremap = true })
 
--- toggle zoom window when splitting
-keymap.set('n', '<leader>zz', function()
-  local win_amount = #vim.api.nvim_tabpage_list_wins(0)
-
-  if win_amount > 1 then
-    vim.cmd('tab split')
-  else
-    -- keep position
-    vim.cmd.normal("mZ")
-    vim.cmd('silent! tabclose')
-    vim.cmd.normal("`Z")
-  end
-end, { silent = true, noremap = true })
+keymap.set('n', '<leader>zz', ':Goyo<CR>', { silent = true, noremap = true })
