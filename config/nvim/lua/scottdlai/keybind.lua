@@ -55,7 +55,7 @@ keymap.set('n', 'N', 'Nzzzv', { noremap = true, silent = true })
 
 -- Replace word under cursor
 keymap.set('n', '<C-s>', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gIc<Left><Left><Left><Left>]])
-keymap.set('v', '<C-s>', [["0y:%s/<C-r>=escape(@0, '/\')<CR>/<C-r>=escape(@0, '/\')<CR>/gci<Left><Left><Left><Left>]])
+keymap.set('v', '<C-s>', [["0y:%s/<C-r>=escape(@0, '/\')<CR>/<C-r>=escape(@0, '/\')<CR>/gIc<Left><Left><Left><Left>]])
 
 -- keep selection after indenting
 keymap.set('v', '>', '>gv', { noremap = true })
@@ -74,16 +74,20 @@ keymap.set('n', '<C-w>j', ':TmuxNavigateDown<CR>', { silent = true })
 keymap.set('n', '<C-w>k', ':TmuxNavigateUp<CR>', { silent = true })
 keymap.set('n', '<C-w>l', ':TmuxNavigateRight<CR>', { silent = true })
 
-keymap.set('n', '<Leader>B', ':Buffers<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>bb', ':Buffers<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>bw', ':Bwipeout<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>by', ':%y+<CR>', { silent = true, noremap = true })
-keymap.set('n', '<Leader>bm', ':BMarks<CR>', { silent = true, noremap = true })
+
+keymap.set('n', '<Leader>mb', ':BMarks<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>mf', ':Marks ABCDEFGHIJKLMNOPQRSTUVWXYZ<CR>', { silent = true, noremap = true })
 
 keymap.set('n', '<Leader>T', ':NvimTreeFindFile<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>Q', ':bufdo bwipeout<CR>', { silent = true, noremap = true })
 
+keymap.set('n', '<Leader>d<Space>', ':%s/\\s\\+$//ge<CR>:noh<CR>', { silent = true, noremap = true })
+
 -- Git stuffs
-keymap.set('n', '<Leader>gg', ':tab Git<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>gg', ':tab Git | Goyo<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>gb', ':Git blame<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gs', ':GitGutterStageHunk<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gu', ':GitGutterUndoHunk<CR>', { silent = true, noremap = true })
