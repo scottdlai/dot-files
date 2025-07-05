@@ -36,11 +36,12 @@ local function my_rg(opts)
   local live_grep_bind = string.format('change:reload(%s {q} 2>&1 || true)', rg)
 
   local fzf_mode_actions = string.format('unbind(change)+change-prompt(FZF> )+enable-search+clear-query+change-nth(1..)+change-list-label(%s)+rebind(ctrl-f)', include_file_name_label)
-  local live_grep_actions = string.format('rebind(change)+change-prompt(RG> )+reload(%s {q} 2>&1 || true)+disable-search+unbind(ctrl-f)', rg)
+  local live_grep_actions = string.format('rebind(change)+change-prompt(RG> )+reload(%s {q} 2>&1 || true)+disable-search+unbind(ctrl-f)+change-list-label(%s)', rg, exclude_file_name_label)
   local ctrl_g_bind = string.format([=[ctrl-g:transform:[[ "$FZF_PROMPT" =~ "RG" ]] && echo '%s' || echo '%s']=], fzf_mode_actions, live_grep_actions)
 
   local options = {
     enabled_flag,
+    '--wrap',
     '--prompt', prompt,
     '--header', header,
     '--delimiter', delimiter,
@@ -105,7 +106,7 @@ end
 vim.g.fzf_vim = {
   files_options = get_files_options(),
   windows_options = { '--query', '> ', },
-  preview_window = { 'right,50%,<60(down,45%)', 'ctrl-/' },
+  preview_window = { 'down,50%', 'ctrl-/' },
 }
 
 vim.g.fzf_action = {

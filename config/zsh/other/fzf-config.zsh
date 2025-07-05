@@ -14,20 +14,19 @@ export FZF_DEFAULT_OPTS="$(_gen_fzf_color_scheme) \
     --layout reverse \
     --height 80% \
     --tmux center,60%,80% \
-    --preview-label ' Preview '"
+    --preview-label ' Preview ' \
+    --highlight-line"
 
 export FZF_ALT_C_OPTS="\
-    --walker-root $HOME/workspace $HOME/Documents $HOME/Desktop $HOME/Downloads $XDG_CONFIG_HOME \
     --walker-skip .git,node_modules,build,dist,target,Library \
     --bind 'ctrl-/:toggle-preview' \
-    --preview 'ls -AF --color=always {}' \
-    --preview-window 'right,50%,<60(down,40%)'"
+    --preview 'ls -AF1 --color=always {}' \
+    --preview-window 'down,50%'"
 
 export FZF_CTRL_R_OPTS="\
     --wrap \
-    --info inline \
     --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort' \
-    --header ':: Press \x1b[93mCTRL-Y\x1b[0m to copy command into clipboard'"
+    --header ':: Press CTRL-Y to copy command into clipboard'"
 
 # Map Ctrl-p to launch fzf cd widget
 bindkey '^p' fzf-cd-widget

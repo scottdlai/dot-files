@@ -5,8 +5,8 @@ function _git_logf {
         --header $':: \e[93mCTRL-Y\e[0m to yank commit hash, \e[93mCTRL-S\e[0m to checkout' \
         --delimiter ' ' \
         --accept-nth 1 \
-        --preview 'git diff --color=always {1}^!' \
-        --preview-window 'right,50%,<60(down,45%)' \
+        --preview 'git show --format=medium --color=always {1}' \
+        --preview-window 'down,50%' \
         --bind 'ctrl-/:toggle-preview' \
         --bind 'ctrl-y:execute-silent(echo -n {1} | pbcopy)+abort' \
         --bind 'ctrl-s:execute-silent(git checkout {1})+abort';
@@ -32,7 +32,7 @@ function _git_stash_list_fzf {
         --header $':: \e[93mCTRL-X\e[0m to drop stash, \e[93mCTRL-A\e[0m to apply stash' \
         --delimiter ':' \
         --preview 'git stash show --include-untracked -p --color=always {1}' \
-        --preview-window 'right,50%,<60(down,45%)' \
+        --preview-window 'down,50%' \
         --bind "start:reload:$git_stash" \
         --bind "ctrl-x:execute-silent(git stash drop {1})+reload:$git_stash" \
         --bind "ctrl-a:execute(git stash apply {1})+abort";
