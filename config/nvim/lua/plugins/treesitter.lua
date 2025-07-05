@@ -43,20 +43,18 @@ require('nvim-treesitter.configs').setup({
       enable = true,
       set_jumps = true,
       goto_next_start = {
+        [']c'] = { query = '@class.outer', desc = 'Next class start' },
         [']f'] = { query = '@function.outer', desc = 'Next method start' },
         [']s'] = { query = '@block.outer', desc = 'Next scope start' },
       },
       goto_next_end = {
-        [']F'] = { query = '@function.outer', desc = 'Next method end' },
-        [']S'] = { query = '@block.outer', desc = 'Next scope end' },
       },
       goto_previous_start = {
+        ['[c'] = { query = '@class.outer', desc = 'Previous class start' },
         ['[f'] = { query = '@function.outer', desc = 'Previous method start' },
         ['[s'] = { query = '@block.outer', desc = 'Previous scope start' },
       },
       goto_previous_end = {
-        ['[F'] = { query = '@function.outer', desc = 'Previous method end' },
-        ['[S'] = { query = '@block.outer', desc = 'Previous scope end' },
       },
     },
 
