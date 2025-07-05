@@ -34,8 +34,8 @@ keymap.set('n', 'gS', ':TSJSplit<CR>', { silent = true })
 -- quickly delete marks: https://vi.stackexchange.com/a/13992
 keymap.set('n', 'dm', ":execute 'delmarks '.nr2char(getchar())<CR>", { silent = true })
 
-keymap.set('n', '[c', '<Plug>(GitGutterPrevHunk)', { silent = true, noremap = true })
-keymap.set('n', ']c', '<Plug>(GitGutterNextHunk)', { silent = true, noremap = true })
+keymap.set('n', '[g', '<Plug>(GitGutterPrevHunk)', { silent = true, noremap = true })
+keymap.set('n', ']g', '<Plug>(GitGutterNextHunk)', { silent = true, noremap = true })
 
 -- Don't add { and } movements to the jumplist
 -- https://superuser.com/questions/836784/in-vim-dont-store-motions-in-jumplist
@@ -83,9 +83,10 @@ keymap.set('n', '<Leader>T', ':NvimTreeFindFile<CR>', { silent = true, noremap =
 keymap.set('n', '<Leader>Q', ':bufdo bwipeout<CR>', { silent = true, noremap = true })
 
 -- Git stuffs
-keymap.set('n', '<Leader>G', ':tab Git<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>gg', ':tab Git<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>gb', ':Git blame<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gs', ':GitGutterStageHunk<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gu', ':GitGutterUndoHunk<CR>', { silent = true, noremap = true })
+keymap.set({ 'n', 'v', }, '<Leader>gp', ':GitGutterPreviewHunk<CR>', { silent = true, noremap = true })
 
 keymap.set('n', '<leader>zz', ':Goyo<CR>', { silent = true, noremap = true })

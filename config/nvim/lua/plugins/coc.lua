@@ -32,11 +32,10 @@ keymap.set("i", "<cr>", [[coc#pum#visible() ? coc#pum#confirm() : "\<C-g>u\<CR>\
 -- Use <c-space> to trigger completion
 keymap.set("i", "<c-space>", "coc#refresh()", { silent = true, expr = true })
 
--- Use `[g` and `]g` to navigate diagnostics
+-- Use `[d` and `]d` to navigate diagnostics
 -- Use `:CocDiagnostics` to get all diagnostics of current buffer in location list
-keymap.set("n", "[g", "<Plug>(coc-diagnostic-prev)", { silent = true })
-keymap.set("n", "]g", "<Plug>(coc-diagnostic-next)", { silent = true })
-
+keymap.set("n", "[d", "<Plug>(coc-diagnostic-prev)", { silent = true })
+keymap.set("n", "]d", "<Plug>(coc-diagnostic-next)", { silent = true })
 
 -- Use Enter to show documentation in preview window
 local function show_docs()
@@ -49,8 +48,6 @@ local function show_docs()
       vim.api.nvim_command('!' .. vim.o.keywordprg .. ' ' .. cw)
   end
 end
-
-keymap.set("n", "K", show_docs, { silent = true, noremap = true })
 
 -- Highlight the symbol and its references on a CursorHold event(cursor is idle)
 vim.api.nvim_create_augroup("CocGroup", {})
@@ -108,7 +105,6 @@ vim.api.nvim_create_user_command("OR", "call CocActionAsync('runCommand', 'edito
 -- Prettier
 vim.api.nvim_create_user_command('Prettier', 'call CocAction("runCommand", "prettier.forceFormatDocument")', {})
 
-
 -- LSP specific setup
 vim.api.nvim_create_autocmd('FileType', {
     pattern = {
@@ -130,6 +126,8 @@ vim.api.nvim_create_autocmd('FileType', {
       keymap.set('n', 'gO', ':CocFzfList outline<CR>', opts)
 keymap.set('n', '<Leader>da', ':CocFzfList diagnostics<CR>', { silent = true })
 
+      keymap.set("n", "K", show_docs, { silent = true, noremap = true })
+
       -- Symbol renaming
       keymap.set("n", "<leader>rn", "<Plug>(coc-rename)", opts)
       keymap.set("n", "<F2>", "<Plug>(coc-rename)", opts)
@@ -138,5 +136,19 @@ keymap.set('n', '<Leader>da', ':CocFzfList diagnostics<CR>', { silent = true })
       keymap.set("n", "gd", "<Plug>(coc-definition)", {silent = true})
       keymap.set("n", "gi", "<Plug>(coc-implementation)", {silent = true})
       keymap.set("n", "grr", "<Plug>(coc-references)", {silent = true})
+    end,
+})
+
+-- LSP specific setup
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = {
+      'lua',
+      'vim',
+      'help',
+    },
+    desc = 'setup K keybind for lua, vim, and help files',
+    group = vim.api.nvim_create_augroup('K doc setup', {}),
+    callback = function()
+      keymap.set("n", "K", show_docs, { silent = true, noremap = true })
     end,
 })
