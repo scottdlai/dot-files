@@ -30,6 +30,8 @@ Plug('christoomey/vim-tmux-navigator')
 Plug('unblevable/quick-scope')
 Plug('Wansmer/treesj')
 
+Plug('catgoose/nvim-colorizer.lua')
+
 -- themes
 -- this one supports treesitter
 Plug('sainnhe/gruvbox-material')

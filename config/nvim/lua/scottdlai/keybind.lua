@@ -75,7 +75,7 @@ keymap.set('n', '<C-w>k', ':TmuxNavigateUp<CR>', { silent = true })
 keymap.set('n', '<C-w>l', ':TmuxNavigateRight<CR>', { silent = true })
 
 keymap.set('n', '<Leader>bb', ':Buffers<CR>', { silent = true, noremap = true })
-keymap.set('n', '<Leader>bw', ':Bwipeout<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>bd', ':Bdelete<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>by', ':%y+<CR>', { silent = true, noremap = true })
 
 keymap.set('n', '<Leader>mb', ':BMarks<CR>', { silent = true, noremap = true })
@@ -87,10 +87,23 @@ keymap.set('n', '<Leader>Q', ':bufdo bwipeout<CR>', { silent = true, noremap = t
 keymap.set('n', '<Leader>d<Space>', ':%s/\\s\\+$//ge<CR>:noh<CR>', { silent = true, noremap = true })
 
 -- Git stuffs
-keymap.set('n', '<Leader>gg', ':tab Git | Goyo<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>gg', ':tab Git<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>gb', ':Git blame<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>gl', ':Commits<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gs', ':GitGutterStageHunk<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gu', ':GitGutterUndoHunk<CR>', { silent = true, noremap = true })
 keymap.set({ 'n', 'v', }, '<Leader>gp', ':GitGutterPreviewHunk<CR>', { silent = true, noremap = true })
 
-keymap.set('n', '<leader>zz', ':Goyo<CR>', { silent = true, noremap = true })
+keymap.set('n', '<leader>zz', function()
+  local win_amount = #vim.api.nvim_tabpage_list_wins(0)
+
+  if win_amount > 1 then
+    vim.cmd('tab split')
+  else
+    -- keep position
+    vim.cmd.normal("mZ")
+    vim.cmd('silent! tabclose')
+    vim.cmd.normal("`Z")
+    vim.cmd('delmarks Z')
+  end
+end, { silent = true, noremap = true })
