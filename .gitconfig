@@ -22,15 +22,20 @@
 [fetch]
 	prune = true
 
+[pretty]
+	scott = %C(yellow bold)%h%C(reset)%C(auto)%d%C(reset) %s %Cgreen(%cr) %C(bold blue)<%an>%Creset
+
 [format]
-	pretty = %C(yellow bold)%h%C(reset)%C(auto)%d%C(reset) %s %Cgreen(%cr) %C(bold blue)<%an>%Creset
+	# pretty = %C(yellow bold)%h%C(reset)%C(auto)%d%C(reset) %s %Cgreen(%cr) %C(bold blue)<%an>%Creset
 
 [merge]
 	conflictStyle = diff3
 	tool = nvimdiff
 
 [alias]
-	lol = log --graph --decorate
+	lol = log --graph --decorate --format=scott
+
+	logs = log --format=scott
 
 	stat = "!f() { git diff --stat $(git merge-base HEAD ${1:-origin/HEAD}); }; f"
 
@@ -60,3 +65,8 @@
 [mergetool]
 	keepBackup = false
 	prompt = true
+
+[status]
+	short = true
+	branch = true
+	showStash = true
