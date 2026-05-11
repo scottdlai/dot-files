@@ -48,8 +48,7 @@ opt.shiftround = false
 opt.listchars = { tab = '| ', lead = '·', trail = '~', }
 opt.list = true
 
-opt.foldmethod = 'expr'
-opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+opt.foldmethod = 'indent'
 -- opt.foldmethod = 'indent'
 -- don't fold everything when open
 opt.foldlevelstart = 99

@@ -1,65 +1,68 @@
-require('nvim-treesitter.configs').setup({
-  -- A list of parser names, or "all" (the listed parsers MUST always be installed)
-  ensure_installed = { 'lua', 'bash', 'tmux' },
-
-  -- Install parsers synchronously (only applied to `ensure_installed`)
-  sync_install = false,
-
-  -- Automatically install missing parsers when entering buffer
-  -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-  auto_install = true,
-
-  highlight = {
-    enable = true,
-
-    -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-    -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-    -- Using this option may slow down your editor, and you may see some duplicate highlights.
-    -- Instead of true it can also be a list of languages
-    additional_vim_regex_highlighting = true,
+-- configuration
+require('nvim-treesitter-textobjects').setup {
+  select = {
+    -- Automatically jump forward to textobj, similar to targets.vim
+    lookahead = true,
   },
-
-  textobjects = {
-    select = {
-      enable = true,
-
-      -- Automatically jump forward to textobj, similar to targets.vim
-      lookahead = true,
-
-      keymaps = {
-        -- You can use the capture groups defined in textobjects.scm
-        ['ia'] = { query = '@parameter.inner', desc = 'Select inner part of a parameter region' },
-        ['aa'] = { query = '@parameter.outer', desc = 'Select outer part of a parameter region' },
-        ['if'] = { query = '@function.inner', desc = 'Select inner part of a function region' },
-        ['af'] = { query = '@function.outer', desc = 'Select outer part of a function region' },
-        ['ic'] = { query = '@class.inner', desc = 'Select inner part of a class region' },
-        ['ac'] = { query = '@class.outer', desc = 'Select outer part of a class region' },
-        ['is'] = { query = '@block.inner', desc = 'Select inner part of a scope region' },
-        ['as'] = { query = '@block.outer', desc = 'Select outer part of a scope region' },
-      },
-    },
-
-    move = {
-      enable = true,
-      set_jumps = true,
-      goto_next_start = {
-        [']c'] = { query = '@class.outer', desc = 'Next class start' },
-        [']f'] = { query = '@function.outer', desc = 'Next method start' },
-        [']s'] = { query = '@block.outer', desc = 'Next scope start' },
-      },
-      goto_next_end = {
-      },
-      goto_previous_start = {
-        ['[c'] = { query = '@class.outer', desc = 'Previous class start' },
-        ['[f'] = { query = '@function.outer', desc = 'Previous method start' },
-        ['[s'] = { query = '@block.outer', desc = 'Previous scope start' },
-      },
-      goto_previous_end = {
-      },
-    },
-
-    indent = {
-      enable = true,
-    },
+  move = {
+    -- whether to set jumps in the jumplist
+    set_jumps = true,
   },
-})
+}
+
+-- keymaps
+-- You can use the capture groups defined in `textobjects.scm`
+vim.keymap.set({ 'x', 'o' }, 'af', function()
+  require 'nvim-treesitter-textobjects.select'.select_textobject('@function.outer', 'textobjects')
+end)
+
+vim.keymap.set({ 'x', 'o' }, 'if', function()
+  require 'nvim-treesitter-textobjects.select'.select_textobject('@function.inner', 'textobjects')
+end)
+
+vim.keymap.set({ 'x', 'o' }, 'aa', function()
+  require 'nvim-treesitter-textobjects.select'.select_textobject('@parameter.outer', 'textobjects')
+end)
+
+vim.keymap.set({ 'x', 'o' }, 'ia', function()
+  require 'nvim-treesitter-textobjects.select'.select_textobject('@parameter.inner', 'textobjects')
+end)
+
+vim.keymap.set({ 'x', 'o' }, 'ac', function()
+  require 'nvim-treesitter-textobjects.select'.select_textobject('@class.outer', 'textobjects')
+end)
+
+vim.keymap.set({ 'x', 'o' }, 'ic', function()
+  require 'nvim-treesitter-textobjects.select'.select_textobject('@class.inner', 'textobjects')
+end)
+
+-- You can also use captures from other query groups like `locals.scm`
+vim.keymap.set({ 'x', 'o' }, 'as', function()
+  require 'nvim-treesitter-textobjects.select'.select_textobject('@local.scope', 'locals')
+end)
+
+vim.keymap.set({ 'n', 'x', 'o' }, ']f', function()
+  require('nvim-treesitter-textobjects.move').goto_next_start('@function.outer', 'textobjects')
+end)
+vim.keymap.set({ 'n', 'x', 'o' }, ']c', function()
+  require('nvim-treesitter-textobjects.move').goto_next_start('@class.outer', 'textobjects')
+end)
+vim.keymap.set({ 'n', 'x', 'o' }, ']s', function()
+  require('nvim-treesitter-textobjects.move').goto_next_start('@local.scope', 'locals')
+end)
+vim.keymap.set({ 'n', 'x', 'o' }, '[f', function()
+  require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects')
+end)
+vim.keymap.set({ 'n', 'x', 'o' }, '[c', function()
+  require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')
+end)
+vim.keymap.set({ 'n', 'x', 'o' }, '[s', function()
+  require('nvim-treesitter-textobjects.move').goto_previous_start('@local.scope', 'locals')
+end)
+
+vim.keymap.set('n', '<Leader>sa', function()
+  require('nvim-treesitter-textobjects.swap').swap_next '@parameter.inner'
+end)
+vim.keymap.set('n', '<Leader>sA', function()
+  require('nvim-treesitter-textobjects.swap').swap_previous '@parameter.inner'
+end)
