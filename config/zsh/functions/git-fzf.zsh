@@ -1,15 +1,17 @@
 function _git_logf {
-    git log --color $@ |
-    fzf --ansi --wrap +s -0 \
+    git log --format=scott --color $@ |
+    fzf --ansi --wrap --raw +s -0 \
         --prompt 'Commits> ' \
         --header $':: \e[93mCTRL-Y\e[0m to yank commit hash, \e[93mCTRL-S\e[0m to checkout' \
         --delimiter ' ' \
         --accept-nth 1 \
-        --preview 'git show --format=medium --color=always {1}' \
+        --preview 'git show --stat --color=always {1}' \
         --preview-window 'down,50%' \
         --bind 'ctrl-/:toggle-preview' \
         --bind 'ctrl-y:execute-silent(echo -n {1} | pbcopy)+abort' \
-        --bind 'ctrl-s:execute-silent(git checkout {1})+abort';
+        --bind 'ctrl-s:execute-silent(git checkout {1})+abort' \
+        --bind 'result:best' \
+        --bind 'alt-r:toggle-raw';
 };
 
 function _git_reflogf {
