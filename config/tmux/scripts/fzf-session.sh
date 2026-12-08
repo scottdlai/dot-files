@@ -15,7 +15,7 @@ function main {
         --border none \
         --tmux center,100% \
         --highlight-line \
-        --padding 4,10% \
+        --padding 2,10% \
         --header-lines 1 |
         xargs -I '{}' tmux switch-client -t '{}'
 }

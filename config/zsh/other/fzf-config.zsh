@@ -9,8 +9,8 @@ export FZF_DEFAULT_OPTS="$(_gen_fzf_color_scheme) \
     --border none \
     --input-border none \
     --header-border none \
-    --list-border sharp \
-    --preview-border sharp \
+    --list-border top \
+    --preview-border top \
     --layout reverse \
     --height 80% \
     --tmux center,60%,80% \
