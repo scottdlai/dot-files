@@ -13,7 +13,7 @@ export FZF_DEFAULT_OPTS="$(_gen_fzf_color_scheme) \
     --preview-border top \
     --layout reverse \
     --height 80% \
-    --tmux center,60%,80% \
+    --tmux center,60%,80%,border-native \
     --preview-label ' Preview ' \
     --highlight-line"
 

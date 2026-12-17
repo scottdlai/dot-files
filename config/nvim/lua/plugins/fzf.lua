@@ -31,13 +31,19 @@ local function my_rg(opts)
 
   local include_file_name_actions = string.format('change-nth(1..)+change-list-label(%s)', include_file_name_label)
   local exclude_file_name_actions = string.format('change-nth(4..)+change-list-label(%s)', exclude_file_name_label)
-  local ctrl_f_bind = string.format([=[ctrl-f:transform:[[ $FZF_NTH = "4.." ]] && echo '%s' || echo '%s']=], include_file_name_actions, exclude_file_name_actions)
+  local ctrl_f_bind = string.format([=[ctrl-f:transform:[[ $FZF_NTH = "4.." ]] && echo '%s' || echo '%s']=],
+    include_file_name_actions, exclude_file_name_actions)
 
   local live_grep_bind = string.format('change:reload(%s {q} 2>&1 || true)', rg)
 
-  local fzf_mode_actions = string.format('unbind(change)+change-prompt(FZF> )+enable-search+clear-query+change-nth(1..)+change-list-label(%s)+rebind(ctrl-f)', include_file_name_label)
-  local live_grep_actions = string.format('rebind(change)+change-prompt(RG> )+reload(%s {q} 2>&1 || true)+disable-search+unbind(ctrl-f)+change-list-label(%s)', rg, exclude_file_name_label)
-  local ctrl_g_bind = string.format([=[ctrl-g:transform:[[ "$FZF_PROMPT" =~ "RG" ]] && echo '%s' || echo '%s']=], fzf_mode_actions, live_grep_actions)
+  local fzf_mode_actions = string.format(
+    'unbind(change)+change-prompt(FZF> )+enable-search+clear-query+change-nth(1..)+change-list-label(%s)+rebind(ctrl-f)',
+    include_file_name_label)
+  local live_grep_actions = string.format(
+    'rebind(change)+change-prompt(RG> )+reload(%s {q} 2>&1 || true)+disable-search+unbind(ctrl-f)+change-list-label(%s)',
+    rg, exclude_file_name_label)
+  local ctrl_g_bind = string.format([=[ctrl-g:transform:[[ "$FZF_PROMPT" =~ "RG" ]] && echo '%s' || echo '%s']=],
+    fzf_mode_actions, live_grep_actions)
 
   local options = {
     enabled_flag,
@@ -55,7 +61,7 @@ local function my_rg(opts)
     '--bind', 'alt-/:toggle-wrap',
   }
 
-  local fzf_opts = fzf_vim_with_preview({options = options})
+  local fzf_opts = fzf_vim_with_preview({ options = options })
 
   -- add || true if no instance is found
   local command = rg .. fzf_shellescape(args) .. ' || true'
@@ -74,14 +80,15 @@ local function get_files_options()
 
   local header = ':: \x1b[93mCTRL-G\x1b[0m to toggle Git'
 
-  local rg_enable_git_command = "fd --follow --type file --hidden --exclude '.git' --exclude 'node_modules'"
-  local rg_disable_git_command = "fd --follow --type file --hidden --no-ignore --exclude '.git' --exclude 'node_modules'"
+  local rg_enable_git_command = "fd --follow --type file --hidden"
+  local rg_disable_git_command = "fd --follow --type file --hidden --no-ignore-vcs"
 
   local git_mode_actions = string.format('reload(%s)+change-list-label(%s)', rg_enable_git_command, enable_git_label)
   local all_files_actions = string.format('reload(%s)+change-list-label(%s)', rg_disable_git_command, disable_git_label)
 
   -- https://github.com/junegunn/fzf/blob/master/ADVANCED.md#toggling-with-a-single-key-binding
-  local ctrl_g_bind = string.format('ctrl-g:transform:[[ $FZF_LIST_LABEL =~ "All" ]] && echo "%s" || echo "%s"', git_mode_actions, all_files_actions)
+  local ctrl_g_bind = string.format('ctrl-g:transform:[[ $FZF_LIST_LABEL =~ "All" ]] && echo "%s" || echo "%s"',
+    git_mode_actions, all_files_actions)
 
   local start_bind = string.format('start:reload(%s)', rg_enable_git_command)
 
@@ -106,7 +113,9 @@ end
 vim.g.fzf_vim = {
   files_options = get_files_options(),
   windows_options = { '--query', '> ', },
+  commits_options = { '--raw', '--bind', 'result:best', '--info', 'default', '--bind', 'alt-r:toggle-raw' },
   preview_window = { 'down,50%', 'ctrl-/' },
+  commits_log_options = '--graph --color=always --format=scott',
 }
 
 vim.g.fzf_action = {

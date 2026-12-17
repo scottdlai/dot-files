@@ -1,0 +1,67 @@
+# Global ignore file for fd (https://github.com/sharkdp/fd)
+# Located at $XDG_CONFIG_HOME/fd/ignore (~/.config/fd/ignore on macOS).
+# Uses gitignore-style syntax. One pattern per line; comments start with '#'.
+
+# --- Version control ---
+.git/
+.svn/
+.hg/
+.jj/
+
+# --- JavaScript / TypeScript ---
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.parcel-cache/
+.esbuild/
+.vercel/
+coverage/
+.nyc_output/
+
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.eggs/
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Rust / Go / Java / Kotlin ---
+target/
+.gradle/
+.idea/
+*.class
+
+# --- Build output & caches ---
+build/
+dist/
+out/
+.cache/
+.tmp/
+
+# --- Infrastructure / misc tools ---
+.terraform/
+.terragrunt-cache/
+.sass-cache/
+.docusaurus/
+
+# --- macOS / editor cruft ---
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+*.swp
+*.swo
+*~
