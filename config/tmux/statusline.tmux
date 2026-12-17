@@ -47,7 +47,7 @@ $_tmux_color_primary_mode,\
 set -g pane-border-style "fg=$_tmux_color_bg_secondary"
 
 # message info
-set -g message-style "bg=$_tmux_color_bg_secondary fg=default"
+set -g message-style "bg=$_tmux_color_bg_secondary fg=default fill=$_tmux_color_bg_secondary"
 
 # pane number display
 set -g display-panes-active-colour "$_tmux_color_primary_mode"
@@ -55,6 +55,10 @@ set -g display-panes-colour "default"
 
 # clock
 set -wg clock-mode-colour "$_tmux_color_primary_mode"
+
+# tmux popup
+set -g popup-style "bg=terminal"
+set -g popup-border-style "fg=brightblack"
 
 # copy mode highlighting
 %if #{>=:#{version},3.2}
@@ -103,3 +107,4 @@ set -wg window-status-current-format "#{E:window-status-format}#F"
 
 set -g status-left-length 200
 set -g status-right-length 200
+
