@@ -163,5 +163,7 @@
     "vue-html": "html",
     "typescript": "javascript",
     "typescriptreact": "javascript"
-  }
+  },
+  "security.workspace.trust.untrustedFiles": "open",
+  "markdown-pdf.highlightStyle": "github.css"
 }

@@ -17,5 +17,7 @@ bold-is-bright = true
 link-url = true
 quit-after-last-window-closed = true
 
+font-thicken = true
+
 macos-titlebar-style = hidden
 macos-option-as-alt = true
