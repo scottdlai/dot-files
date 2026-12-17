@@ -59,6 +59,8 @@
 
 	stashf = "!zsh -ic \"_git_stash_list_fzf\""
 
+	edit-ignore = "!$EDITOR \"$(git rev-parse --git-dir)/info/exclude\""
+
 [mergetool "nvimdiff"]
 	cmd = nvim -d -c 'wincmd l' "$LOCAL" "$MERGED" "$REMOTE"
 
@@ -70,3 +72,9 @@
 	short = true
 	branch = true
 	showStash = true
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
