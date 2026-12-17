@@ -38,7 +38,7 @@ opt.signcolumn = "yes:3"
 
 -- Whitespace Settings
 opt.wrap = true
-opt.textwidth = 80
+opt.textwidth = 0
 opt.formatoptions = 'tcqrn1'
 opt.tabstop = 4
 opt.shiftwidth = 4

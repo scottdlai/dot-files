@@ -25,8 +25,8 @@ keymap.set('n', '<F1>', ':Helptags<CR>', { noremap = true, silent = true })
 -- tab is ctrl-i, map shift tab to ctrl-o
 keymap.set('n', '<S-Tab>', '<C-o>', { noremap = true, silent = true })
 
--- Keep cursor at the start of line when joining lines
-keymap.set('n', 'J', 'mzJ`z:delm z<CR>', { silent = true })
+-- Keep cursor at the start of line when joining lines (use ex version to fail J silently when there's no lines to join)
+keymap.set('n', 'J', 'mz:silent! normal! J<CR>`z:delm z<CR>', { silent = true })
 
 keymap.set('n', 'gJ', ':TSJJoin<CR>', { silent = true })
 keymap.set('n', 'gS', ':TSJSplit<CR>', { silent = true })
@@ -73,12 +73,13 @@ keymap.set('n', '<C-w>h', ':TmuxNavigateLeft<CR>', { silent = true })
 keymap.set('n', '<C-w>j', ':TmuxNavigateDown<CR>', { silent = true })
 keymap.set('n', '<C-w>k', ':TmuxNavigateUp<CR>', { silent = true })
 keymap.set('n', '<C-w>l', ':TmuxNavigateRight<CR>', { silent = true })
+keymap.set('n', '<C-w>p', ':TmuxNavigatePrevious<CR>', { silent = true })
 
 keymap.set('n', '<Leader>bb', ':Buffers<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>bd', ':Bdelete<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>by', ':%y+<CR>', { silent = true, noremap = true })
 
-keymap.set('n', '<Leader>mb', ':BMarks<CR>', { silent = true, noremap = true })
+keymap.set('n', '<Leader>mm', ':BMarks<CR>', { silent = true, noremap = true })
 keymap.set('n', '<Leader>mf', ':Marks ABCDEFGHIJKLMNOPQRSTUVWXYZ<CR>', { silent = true, noremap = true })
 
 keymap.set('n', '<Leader>T', ':NvimTreeFindFile<CR>', { silent = true, noremap = true })
@@ -98,7 +99,7 @@ keymap.set('n', '<leader>zz', function()
   local win_amount = #vim.api.nvim_tabpage_list_wins(0)
 
   if win_amount > 1 then
-    vim.cmd('tab split')
+    vim.cmd('$tab split')
   else
     -- keep position
     vim.cmd.normal("mZ")
@@ -107,3 +108,17 @@ keymap.set('n', '<leader>zz', function()
     vim.cmd('delmarks Z')
   end
 end, { silent = true, noremap = true })
+
+vim.keymap.set("n", "<leader>qf", function()
+  local qf_open = vim.fn.getqflist({ winid = 0 }).winid ~= 0
+
+  if qf_open then
+    vim.cmd("cclose")
+  else
+    if vim.tbl_isempty(vim.fn.getqflist()) then
+      vim.notify("Quickfix list is empty", vim.log.levels.INFO)
+    else
+      vim.cmd("copen")
+    end
+  end
+end, { desc = "Toggle quickfix list" })
