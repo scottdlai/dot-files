@@ -15,6 +15,8 @@ export PATH="$PATH:$JAVA_HOME/bin"
 # Golang
 export GOPATH="$XDG_DATA_HOME/go"
 
+export PATH="$HOME/.local/bin:$PATH"
+
 function _setup-nvm {
     # This loads nvm
     \. "$NVM_DIR/nvm.sh"
