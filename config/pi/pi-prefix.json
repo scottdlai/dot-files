@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/@sagmans/pi-prefix/schema.json",
+  "prefix": "ctrl+x",
+  "bindings": {
+    "m": { "action": "app.model.select" },
+    "a": { "action": "app.session.resume" },
+    "y": { "action": "app.message.copy" },
+    "[": { "event": "copy-mode:open" }
+  }
+}

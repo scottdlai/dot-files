@@ -1,0 +1,20 @@
+#!/bin/bash
+# pi's externalEditor: nvim, with pi's last reply shown below the draft.
+# The reply comes from extensions/editor-context.ts and is removed again on exit.
+file="${!#}"
+marker="<!-- pi's last reply: this line and everything below it is removed on exit -->"
+
+# pi-code's /memory opens real files with this command too; leave those alone.
+case "$file" in
+  */pi-editor-*/prompt.md) ;;
+  *) exec nvim "$@" ;;
+esac
+[ -s "$PI_LAST_REPLY_FILE" ] || exec nvim "$@"
+
+printf '\n\n%s\n\n' "$marker" >> "$file"
+cat "$PI_LAST_REPLY_FILE" >> "$file"
+nvim "$@"
+status=$?
+draft=$(awk -v m="$marker" '$0 == m { exit } { print }' "$file") || exit 1
+printf '%s\n' "$draft" > "$file"
+exit $status

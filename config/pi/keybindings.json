@@ -1,0 +1,10 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "app.thinking.cycle": "alt+t",
+  "app.model.cycleForward": "alt+p",
+  "app.models.toggleProvider": "alt+p",
+  "app.message.copy": "alt+x",
+  "app.models.clearAll": "alt+x",
+  "app.session.togglePath": "alt+p",
+  "app.session.toggleNamedFilter": "alt+n"
+}

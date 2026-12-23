@@ -1,0 +1,7 @@
+{
+  "format": { "enabled": false },
+  "autofix": { "enabled": false },
+  "tests": { "enabled": false },
+  "widget": { "hideWhenClean": true },
+  "ui": { "compactWidget": true, "compactLspStatus": true }
+}
