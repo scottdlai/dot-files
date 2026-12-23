@@ -1,0 +1,46 @@
+config-version = 2
+
+start-at-login = true
+auto-reload-config = true
+
+# Workspaces: 1 = Ghostty, 2 = Brave, 3 = Discord, 4 = everything else
+persistent-workspaces = ["1", "2", "3", "4"]
+
+# No gaps, so a lone tiled window fills the screen
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+[mode.main.binding]
+ctrl-1 = 'workspace 1'
+ctrl-2 = 'workspace 2'
+ctrl-3 = 'workspace 3'
+ctrl-4 = 'workspace 4'
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+
+ctrl-shift-1 = 'move-node-to-workspace 1'
+ctrl-shift-2 = 'move-node-to-workspace 2'
+ctrl-shift-3 = 'move-node-to-workspace 3'
+ctrl-shift-4 = 'move-node-to-workspace 4'
+
+# The first matching rule wins
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.brave.Browser'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 3'
+
+# Catch-all: float in workspace 4. Must stay last.
+[[on-window-detected]]
+if = 'true'
+run = ['layout floating', 'move-node-to-workspace 4']
