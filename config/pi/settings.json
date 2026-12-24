@@ -33,7 +33,7 @@
     "openai-codex/gpt-6.3-astra:medium",
     "openai-codex/gpt-6.2-sol:medium",
     "openai-codex/gpt-5.6-luna:medium",
+    "openai-codex/gpt-6-luna:medium",
     "openai-codex/gpt-6.1-terra:medium"
   ]
 }
-
