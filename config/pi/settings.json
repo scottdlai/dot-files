@@ -17,7 +17,7 @@
   "quietStartup": "header",
   "collapseChangelog": true,
   "externalEditor": "pi-editor",
-  "defaultTools": ["+grep", "+find", "+ls", "+bash", "+read"],
+  "defaultTools": ["+grep", "+find", "+ls"],
   "shellCommandPrefix": "_pn=\"${XDG_DATA_HOME:-$HOME/.local/share}/pi-node/current/bin:\"; PATH=\"${PATH//$_pn/}\"; unset _pn",
   "vimEditor": {
     "indicator": "none"
@@ -30,10 +30,10 @@
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.2-sol",
   "enabledModels": [
-    "gpt-6.3-astra:medium",
-    "gpt-6.2-sol:medium",
-    "gpt-5.6-luna:medium",
-    "gpt-6.1-terra:medium"
+    "openai-codex/gpt-6.3-astra:medium",
+    "openai-codex/gpt-6.2-sol:medium",
+    "openai-codex/gpt-5.6-luna:medium",
+    "openai-codex/gpt-6.1-terra:medium"
   ]
 }
 

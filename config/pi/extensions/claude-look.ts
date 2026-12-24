@@ -38,6 +38,13 @@ export default function (pi: ExtensionAPI) {
 	let limits = new Map<number, Limit>();
 	let expiryTimer: ReturnType<typeof setTimeout> | undefined;
 
+	pi.registerCommand("clear", {
+		description: "Start a fresh conversation",
+		handler: async (_args, ctx) => {
+			await ctx.newSession();
+		},
+	});
+
 	function refreshLimits() {
 		clearTimeout(expiryTimer);
 		const now = Date.now();
@@ -178,7 +185,7 @@ export default function (pi: ExtensionAPI) {
 					const mode = [
 						vim && vim.label.toUpperCase() !== "NORMAL" ? theme.fg("dim", `-- ${vim.label.toUpperCase()} --`) : "",
 						planMode
-							? theme.fg("accent", "⏸ plan mode on") + theme.fg("dim", " (shift+tab to cycle)")
+							? theme.fg("accent", "⏸ plan mode on") + theme.fg("dim", " (shift+tab to exit)")
 							: theme.fg("dim", "shift+tab for plan mode"),
 						...statuses.values(),
 					];

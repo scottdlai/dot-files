@@ -1,7 +1,8 @@
 {
   "$schema": "https://pi.dev/schemas/keybindings.schema.json",
   "app.thinking.cycle": "alt+t",
-  "app.model.cycleForward": "alt+p",
+  "app.model.select": ["alt+p", "ctrl+l"],
+  "app.model.cycleForward": "alt+shift+p",
   "app.models.toggleProvider": "alt+p",
   "app.message.copy": "alt+x",
   "app.models.clearAll": "alt+x",

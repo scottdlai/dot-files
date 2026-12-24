@@ -2,6 +2,7 @@
   "$schema": "https://unpkg.com/@sagmans/pi-prefix/schema.json",
   "prefix": "ctrl+x",
   "bindings": {
+    "ctrl+e": { "action": "app.editor.external" },
     "m": { "action": "app.model.select" },
     "n": { "action": "app.session.new" },
     "s": { "action": "app.session.resume" },
