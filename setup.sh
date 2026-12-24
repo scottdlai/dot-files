@@ -105,7 +105,18 @@ step_links() {
     file="$(basename "$file")"
     link "config/pi/extensions/$file" "$HOME/.pi/agent/extensions/$file"
   done
-  link config/pi/permissions.json "$HOME/.pi/agent/extensions/pi-permission-system/config.json"
+  link config/pi/automode.json "$HOME/.pi/agent/extensions/pi-automode/config.json"
+
+  # Retire only the old links installed by this repo, not user-managed files.
+  local extensions="$HOME/.pi/agent/extensions"
+  if [ -L "$extensions/permissions.ts" ] &&
+     [ "$(readlink "$extensions/permissions.ts")" = "$DOTFILES/config/pi/extensions/permissions.ts" ]; then
+    rm "$extensions/permissions.ts"
+  fi
+  if [ -L "$extensions/pi-permission-system/config.json" ] &&
+     [ "$(readlink "$extensions/pi-permission-system/config.json")" = "$DOTFILES/config/pi/permissions.json" ]; then
+    rm "$extensions/pi-permission-system/config.json"
+  fi
   link config/pi/pi-lens.json "$HOME/.pi-lens/config.json"
   link config/pi/pi-editor "$HOME/.local/bin/pi-editor"
 }

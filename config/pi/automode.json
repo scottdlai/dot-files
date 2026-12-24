@@ -1,0 +1,11 @@
+{
+  "autoMode": {
+    "enabled": true,
+    "classifierModel": "openai-codex/gpt-5.6-luna",
+    "allowInsideWorkingDirectory": true,
+    "classifierReasoningLevel": "low"
+  },
+  "permissions": {
+    "allow": ["todo", "question", "plan_mode_complete", "task_stop", "skill"]
+  }
+}
