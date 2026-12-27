@@ -21,6 +21,10 @@ bindkey -r '^j'
 bindkey -M viins '^j' down-line-or-search
 bindkey -M viins '^k' up-line-or-search
 
+# bind ctrl-n and ctrl-p to move up and down in command history
+bindkey -M viins '^n' down-line-or-search
+bindkey -M viins '^p' up-line-or-search
+
 # Change cursor shape for different vi modes.
 function zle-keymap-select {
   if [[ ${KEYMAP} == vicmd ]] ||

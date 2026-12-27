@@ -27,6 +27,3 @@ export FZF_CTRL_R_OPTS="\
     --wrap \
     --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort' \
     --header ':: Press CTRL-Y to copy command into clipboard'"
-
-# Map Ctrl-p to launch fzf cd widget
-bindkey '^p' fzf-cd-widget
