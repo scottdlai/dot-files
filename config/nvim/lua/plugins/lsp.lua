@@ -9,8 +9,12 @@ require('mason').setup({
     },
   },
 })
+vim.lsp.config('texlab', {
+  capabilities = require('blink.cmp').get_lsp_capabilities(),
+})
+
 require('mason-lspconfig').setup({
-  ensure_installed = { 'lua_ls', 'ts_ls', 'basedpyright' },
+  ensure_installed = { 'lua_ls', 'ts_ls', 'basedpyright', 'texlab' },
   automatic_enable = true,
 })
 

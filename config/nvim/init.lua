@@ -19,6 +19,7 @@ Plug('junegunn/fzf.vim')
 -- syntax stuffs
 Plug('nvim-treesitter/nvim-treesitter', { ['do'] = ':TSUpdate', ['branch'] = 'main' })
 Plug('nvim-treesitter/nvim-treesitter-textobjects')
+Plug('lervag/vimtex', { tag = 'v2.18' })
 
 -- utilities
 Plug('tpope/vim-fugitive')
@@ -47,7 +48,7 @@ vim.call('plug#end')
 
 -- set leader key before loading plugins
 vim.g.mapleader = ' '
-vim.g.localleader = '<Bslash>'
+vim.g.maplocalleader = '<Bslash>'
 
 -- plugins
 require('plugins')
