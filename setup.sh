@@ -98,7 +98,7 @@ step_links() {
     link "vscode/$file" "$HOME/Library/Application Support/Code/User/$file"
   done
 
-  for file in btw.json keybindings.json pi-prefix.json settings.json; do
+  for file in AGENTS.md btw.json keybindings.json pi-prefix.json settings.json; do
     link "config/pi/$file" "$HOME/.pi/agent/$file"
   done
   for file in "$DOTFILES"/config/pi/extensions/*.ts; do
